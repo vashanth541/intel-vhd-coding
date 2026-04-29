@@ -1,0 +1,44 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity comparator2_tb_simple is
+end entity;
+
+architecture behavioral of comparator2_tb_simple is
+
+    -- Signals
+    signal A, B : std_logic_vector(1 downto 0);
+    signal Equals : std_logic;
+
+begin
+
+    -- DUT instantiation
+    DUT: entity work.comparator2
+        port map (
+            A => A,
+            B => B,
+            Equals => Equals
+        );
+
+    -- Stimulus process
+    process
+    begin
+        -- Test 1
+        A <= "00"; B <= "00"; wait for 10 ns;
+
+        -- Test 2
+        A <= "01"; B <= "01"; wait for 10 ns;
+
+        -- Test 3
+        A <= "10"; B <= "11"; wait for 10 ns;
+
+        -- Test 4
+        A <= "11"; B <= "11"; wait for 10 ns;
+
+        -- Test 5
+        A <= "01"; B <= "10"; wait for 10 ns;
+
+        wait;
+    end process;
+
+end architecture;
